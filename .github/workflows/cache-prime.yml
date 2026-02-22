@@ -1,0 +1,32 @@
+name: Prime Cache
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  prime:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Cache step with the required key
+      - name: Use cache
+        id: cache-c799572
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: cache-c799572
+
+      # Required step name that prints hit/miss
+      - name: prime-cache-c799572
+        run: |
+          if [ "${{ steps.cache-c799572.outputs.cache-hit }}" = "true" ]; then
+            echo "Cache hit"
+          else
+            echo "Cache miss"
+          fi
